@@ -304,6 +304,7 @@ describe("chrome API を使う関数", () => {
       openedUrls: [],
       lastOpenedUrl: "",
       siteUrl: "",
+      keyword: "",
     });
     expect(session.get).toHaveBeenCalledWith(SESSION_KEY);
   });
@@ -315,6 +316,7 @@ describe("chrome API を使う関数", () => {
       openedUrls: ["a"],
       lastOpenedUrl: "a",
       siteUrl: "",
+      keyword: "",
     });
   });
 
@@ -323,6 +325,7 @@ describe("chrome API を使う関数", () => {
       openedUrls: [],
       lastOpenedUrl: "",
       siteUrl: "https://example.com",
+      keyword: "",
     };
     session.get.mockResolvedValue({ [SESSION_KEY]: saved });
     expect(await sessionGet()).toEqual(saved);

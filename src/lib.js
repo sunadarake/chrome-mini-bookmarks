@@ -20,6 +20,7 @@ const DEFAULT_SESSION = {
   openedUrls: [],
   lastOpenedUrl: "",
   siteUrl: "",
+  keyword: "",
 };
 
 export async function storageGet() {
@@ -274,6 +275,7 @@ export async function setupListView() {
   let pageSize = settings.pageSize;
   let siteUrl = session.siteUrl;
   let siteSearch = "";
+  document.getElementById("search").value = session.keyword;
   let visibleCount = pageSize;
 
   const normalized = normalizeItems(currentItems);
@@ -404,7 +406,11 @@ export async function setupListView() {
 
   document
     .getElementById("search")
-    .addEventListener("input", () => render(true));
+    .addEventListener("input", (e) => {
+      session = { ...session, keyword: e.target.value };
+      sessionSet(session);
+      render(true);
+    });
   const siteTrigger = document.getElementById("site-select-trigger");
   const siteMenu = document.getElementById("site-select-menu");
   const siteSearchInput = document.getElementById("site-select-search");

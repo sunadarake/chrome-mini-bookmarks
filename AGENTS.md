@@ -36,7 +36,7 @@
 
 ## 仕様・注意点
 - データは `chrome.storage.local` のキー `MiniBookMark_Items` に配列で保存する。要素は `{ url, hostName, rootUrl, title, createdAt }`。`rootUrl` はサイトのオリジン（`parseHost` の結果、`hostName` と同値）、`createdAt` は追加日時のミリ秒。既存項目は一覧の初回読み込み時に欠損分を補完する。キー名は `lib.js` の `STORAGE_KEY` で定義する
-- 既読と直前に開いた URL は `chrome.storage.session` のキー `MiniBookMark_Session` に `{ openedUrls, lastOpenedUrl, siteUrl }` で保存する。`storage.local` には保存せず、ブラウザ終了で消える。`siteUrl` はサイト絞り込みの状態で、再び開いたときに復元する。キー名は `SESSION_KEY` で定義する
+- 既読と直前に開いた URL は `chrome.storage.session` のキー `MiniBookMark_Session` に `{ openedUrls, lastOpenedUrl, siteUrl, keyword }` で保存する。`storage.local` には保存せず、ブラウザ終了で消える。`siteUrl` はサイト絞り込みの状態、`keyword` は検索欄の入力語で、再び開いたときに復元する。キー名は `SESSION_KEY` で定義する
 - 設定は `chrome.storage.local` のキー `MiniBookMark_Settings` に `{ confirmDelete, sortMode, pageSize }` で保存する。既定は `confirmDelete: false`（確認なしで削除）、`sortMode: "newest"`（新しい順、他は `"oldest"`）、`pageSize: 30`（一度に表示する記事数）。`pageSize` は 10〜100 の 10 記事単位で設定でき、オプション画面のプルダウンから変更する。キー名は `SETTINGS_KEY` で定義する。`confirmDelete` を ON にすると popup / フルタブ画面の削除時に `window.confirm()` を出し、設定はエクスポート/インポート対象外
 - 同じ URL を追加した場合は古い項目を消して先頭に入れ直す（仕様としてテストで固定している）
 - リンクをクリックすると既読になる。直前に開いた1件は `last-opened` クラスで薄いグレー背景にして強調する
