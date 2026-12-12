@@ -1,5 +1,5 @@
 ---
-name: todo-plan-split
+name: todo-split
 description: 依頼を複数 TODO に分け、質問しながら todo/ に作成する
 ---
 
